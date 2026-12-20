@@ -59,3 +59,32 @@ label,input{width:100%}
 #categories button{padding:9px 13px;font-size:14px}
 h1{font-size:11.8vw}
 }
+/* Tarih şeridi ve etkinlik penceresi */
+.selects, .calendar, #days { display:flex; align-items:center; gap:14px }
+.selects select { padding:10px 0 }
+.calendar { margin-top:20px; padding:15px 18px; border-radius:16px; background:#eeeee8; justify-content:space-between }
+#days { gap:5px; flex:1; justify-content:center }
+#days button { border-radius:12px; padding:8px 0; flex:1; max-width:95px; font-size:17px }
+#days span { display:block; font-size:12px; margin-top:3px; font-weight:400 }
+#days button:hover { background:white }
+#days button[aria-pressed=true] { background:var(--blue); color:white }
+#clear { color:#2433bd; text-decoration:underline; font-size:14px }
+#clear:disabled { color:#66665e; text-decoration:none; cursor:default }
+.intro { padding:38px 0 28px }
+article .poster { margin:22px 0; max-height:220px }
+article a { display:inline-block; margin:14px 0 0 8px; color:#2433bd }
+article small { display:block; letter-spacing:0; margin:14px 0; color:#555 }
+@media(max-width:800px) {
+  .calendar { flex-wrap:wrap; padding:12px; gap:10px }
+  #days { order:3; flex-basis:100%; gap:1px }
+  #days button { font-size:15px; min-width:0 }
+  #days span { font-size:11px }
+  .selects { width:100%; justify-content:space-between }
+  .intro { padding:25px 0 14px }
+}
+@media(max-width:500px) {
+  #categories { width:100%; gap:4px }
+  #categories button { padding:12px 0; font-size:clamp(12px,3.4vw,14px); flex:1 }
+  .filters { gap:6px; padding-top:14px }
+  .calendar { margin-top:10px }
+}

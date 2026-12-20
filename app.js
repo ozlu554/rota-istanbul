@@ -44,15 +44,48 @@ function toggle(id) {
   render()
 }
 
+// Örnek program İstanbul saatinde. Takvim dosyasında UTC kullanıyoruz.
+function calendarFile(e) {
+  const start = new Date(`2027-05-${String(e.day).padStart(2,'0')}T${e.time}:00+03:00`)
+  const utc = d => d.toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z'
+  const lines = [
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rota Istanbul//TR','BEGIN:VEVENT',
+    'UID:may2027-' + e.id + '@rota.example','DTSTAMP:' + utc(new Date()),
+    'DTSTART:' + utc(start),'DTEND:' + utc(new Date(start.getTime() + 90*60000)),
+    'SUMMARY:[Demo] ' + e.name,'LOCATION:' + e.venue + ' - ' + e.district,
+    'END:VEVENT','END:VCALENDAR',''
+  ]
+  return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(lines.join('\r\n'))
+}
+
 function show(e) {
   $('article').innerHTML = details(e).replace(`event-${e.id}`,'title') +
-    `<p>${e.description}</p><button>${favorites.has(e.id)?'Favorilerden çıkar':'Favorilere ekle'}</button>`
+    `${poster(e)}<p>${e.description}</p>
+     <small>Mayıs 2027 · İstanbul saati · 90 dk · Kurgusal etkinlik</small><button>${favorites.has(e.id)?'Favorilerden çıkar':'Favorilere ekle'}</button>
+     <a href="${calendarFile(e)}" download="rota-${e.day}-mayis.ics">Takvime ekle ↓</a>`
   $('article button').onclick = () => { dialog.close(); toggle(e.id) }
   dialog.showModal()
 }
 
 const normalize = value => value.toLocaleLowerCase('tr').replaceAll('ı','i').normalize('NFD').replace(/\p{M}/gu,'')
+let selectedDay = 0
+for (const district of [...new Set(events.map(e => e.district))].sort((a,b)=>a.localeCompare(b,'tr'))) {
+  $('#district').add(new Option(district,district))
+}
+for (const day of [0,...new Set(events.map(e => e.day).sort((a,b)=>a-b))]) {
+  const button = document.createElement('button')
+  const weekday = new Date(2027,4,day).toLocaleDateString('tr-TR',{weekday:'short'})
+  button.innerHTML = day ? `${day}<span>${weekday}</span>` : 'Tüm<span>ay</span>'
+  button.dataset.day = day
+  button.onclick = () => { selectedDay = day; render() }
+  $('#days').append(button)
+}
+
 function render() {
+  const district = $('#district').value
+  for (const button of $('#days').children)
+    button.setAttribute('aria-pressed',Number(button.dataset.day) === selectedDay)
+  $('#clear').disabled = !(district || selectedDay || category !== 'Tümü' || $('#search').value || $('#order').selectedIndex)
   $('#count').textContent = favorites.size
   $('#discover').setAttribute('aria-pressed',!onlySaved)
   $('#saved').setAttribute('aria-pressed',onlySaved)
@@ -60,6 +93,8 @@ function render() {
     button.setAttribute('aria-pressed',button.textContent === category)
   const query = normalize($('#search').value.trim())
   const list = events.filter(e =>
+    (!selectedDay || selectedDay === e.day) &&
+    (!district || district === e.district) &&
     (!onlySaved || favorites.has(e.id)) &&
     (category === 'Tümü' || e.type === category) &&
     normalize([e.name,e.district,e.venue].join(' ')).includes(query))
@@ -85,6 +120,9 @@ function render() {
 }
 
 function reset(saved) {
+  selectedDay = 0
+  $('#district').value = ''
+  $('#order').selectedIndex = 0
   onlySaved = saved
   category = 'Tümü'
   $('#search').value = ''
@@ -99,6 +137,7 @@ for (const type of new Set(['Tümü',...events.map(e=>e.type)])) {
 $('#discover').onclick = () => reset(false)
 $('#saved').onclick = () => reset(true)
 $('#search').oninput = render
+$('#district').onchange = render
+$('#clear').onclick = () => reset(onlySaved)
 $('#order').onchange = render
 render()
-

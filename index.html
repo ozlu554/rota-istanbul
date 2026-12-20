@@ -20,7 +20,9 @@
 <label><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
 <input type="search" aria-label="Etkinlik veya semt ara" placeholder="Etkinlik veya semt ara" id="search"></label>
 </section>
-<div class="filters"><div id="categories"></div><select id="order" aria-label="Sıralama"><option>En yakın tarih</option><option>En uzak tarih</option></select></div>
+<div class="filters"><div id="categories"></div><div class="selects"><select id="district" aria-label="Semt"><option value="">Tüm semtler</option></select><select id="order" aria-label="Sıralama"><option>En yakın tarih</option><option>En uzak tarih</option></select></div></div>
+<div class="calendar"><strong>Mayıs 2027</strong><div id="days" role="group" aria-label="Mayıs 2027 etkinlik tarihleri"></div>
+<button id="clear">Filtreleri temizle</button></div>
 <p id="status" aria-live="polite"></p>
 <div id="grid"></div>
 <footer>Rota İstanbul · Portfolyo demosu. Tüm etkinlikler ve mekânlar kurgusaldır.</footer>
