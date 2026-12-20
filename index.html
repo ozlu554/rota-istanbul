@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rota — İstanbul etkinlik rehberi</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="./index.html"><span>✳</span>rota</a>
+<nav><button id="discover" aria-pressed="true">Keşfet</button><button id="saved" aria-pressed="false">Favorilerim <b id="count">0</b></button></nav>
+<span class="city">İstanbul</span>
+</div></header>
+<main class="wrap">
+<section class="intro">
+<div><small>İSTANBUL / ETKİNLİK REHBERİ</small>
+<h1>Şehirde ne var<span>?</span></h1></div>
+<label><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
+<input type="search" aria-label="Etkinlik veya semt ara" placeholder="Etkinlik veya semt ara" id="search"></label>
+</section>
+<div class="filters"><div id="categories"></div><select id="order" aria-label="Sıralama"><option>En yakın tarih</option><option>En uzak tarih</option></select></div>
+<p id="status" aria-live="polite"></p>
+<div id="grid"></div>
+<footer>Rota İstanbul · Portfolyo demosu. Tüm etkinlikler ve mekânlar kurgusaldır.</footer>
+</main>
+<dialog aria-labelledby="title"><form method="dialog"><button aria-label="Kapat">×</button></form><article></article></dialog>
+</body>
+</html>
